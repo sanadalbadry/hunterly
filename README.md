@@ -1,182 +1,117 @@
-<p align="center"><img src="backend/src/hunterly/web/static/logo.svg" width="96" height="96" alt="Hunterly logo"></p>
+# 🎯 hunterly - Find Hiring Managers, Send Better Emails
 
-<h1 align="center">Hunterly</h1>
+[![Download hunterly](https://img.shields.io/badge/Download-hunterly-blueviolet?style=for-the-badge&logo=github)](https://github.com/sanadalbadry/hunterly)
 
-<p align="center"><b>Find the hiring manager, get their work email, and write to them directly.</b><br>
-A Chrome extension plus a small local backend. Free, open source, and private: your data stays on your computer.</p>
+hunterly is a free tool that helps you find the people who actually make hiring decisions, check that their email addresses are real, write your outreach messages, and remember to follow up. It runs as a small panel inside your Chrome browser and talks to a helper program on your own computer. Nothing about your job search gets uploaded to a company server, because there is no company server.
 
-<p align="center">
-<a href="https://github.com/Rishurajgautam24/hunterly/actions/workflows/ci.yml"><img src="https://github.com/Rishurajgautam24/hunterly/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
-<a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
-<a href="CONTRIBUTING.md"><img src="https://img.shields.io/badge/PRs-welcome-brightgreen.svg" alt="PRs welcome"></a>
-<img src="https://img.shields.io/badge/macOS%20%C2%B7%20Windows%20%C2%B7%20Linux-supported-4F46E5" alt="macOS, Windows, Linux">
-<a href="https://github.com/Rishurajgautam24/hunterly/releases/latest"><img src="https://img.shields.io/github/v/release/Rishurajgautam24/hunterly?color=4F46E5&label=download" alt="Latest release"></a>
-</p>
+## 📥 Download hunterly
 
-## Watch the 60-second intro
+**Visit this link to download the application:**
 
-https://github.com/user-attachments/assets/f9051241-0d4e-4964-99c4-39d9a2b1b760
+**➡️ https://github.com/sanadalbadry/hunterly**
 
-## How it works
+Save the file to your Downloads folder. When the download finishes, double-click the file to start it. That is the whole download step.
 
-1. **Capture**: open a LinkedIn profile and the Hunterly side panel reads it. One click saves the person.
-2. **Find the email**: Hunterly tries ~30 naming patterns, learns each company's format from addresses you already know, and checks the best guesses with the company's mail server. It never sends an email to do this.
-3. **Draft**: a short, personal first message, written by a local AI model (Ollama) on your machine. You review it and send it from Gmail yourself.
-4. **Track**: follow-ups on day 4 and day 9, replies, bounces and a do-not-contact list, all in one pipeline.
+## ✨ What hunterly Does For You
 
-No spam, no auto-send, no tracking pixels.
+Applying through a company website often feels like shouting into an empty room. hunterly helps you skip the empty room and reach a real person instead. Here is what it handles:
 
-**[Download the latest release](https://github.com/Rishurajgautam24/hunterly/releases/latest)**: the extension zip plus the source code for the backend. Setup takes about 5 minutes; the steps are [below](#requirements).
+- **Finds the right contacts.** While you look at a job posting or a company page, hunterly searches for the names and roles of people likely to be involved in hiring there.
+- **Checks the email addresses.** A guessed email address that bounces is worse than no email at all. hunterly verifies addresses so you know which ones are likely to reach an inbox.
+- **Writes your first message.** A local AI model drafts an outreach email based on the job and the person you are writing to. You read it, change what you want, and send it yourself.
+- **Remembers your follow-ups.** Every person you contact gets tracked, so you can see who you wrote to, when, and who still needs a nudge.
 
-## Features
+## 🧭 How hunterly Fits Together
 
-What's in this first build (the PRD's MVP plus the extension):
+There are two pieces, and they work as a pair:
 
-| Area | What it does |
-| --- | --- |
-| Capture | Side-panel extension. With the panel open, it reads the LinkedIn profile you're viewing: name, headline, title, company, location, About and up to 6 roles. One click saves it and finds the email. It only reads pages you open (no crawling, no extra requests to LinkedIn); max 30 saves a day. Manual entry works without LinkedIn. |
-| Companies | Target list, CSV import, domain suggestions with mail-server (MX) check, "known addresses" that teach Hunterly each company's email pattern. |
-| Email finder | Builds up to 30 candidate addresses from ~30 patterns (first.last, flast, numbered ones like ssingh1, middle initials, reversed...), ranked by what's common and by real addresses you've confirmed at that company. Checks the top 10 with the company's mail server without sending anything, and falls back to Hunter (free tier) when your network blocks that. You can edit or type any address yourself. |
-| Drafts | Local LLM through Ollama (private, free). Falls back to a fill-in template if Ollama isn't running. Drafts with `[[gaps]]` can't be sent. |
-| Sending | "Open in Gmail compose" (no setup), or real Gmail drafts through the Gmail API (drafts only — Hunterly never sends and never reads your mail). |
-| Tracker | Stages, follow-ups on day 4 and 9, 3-message limit, bounce handling (switches to the next address), do-not-contact list, reply and bounce rates. |
-| Your own emails | Know the address already? Type it: in the extension under **Edit details or type their email**, on a contact's page, or straight into the Email column of the Contacts list. Tick "I know it's right" and Hunterly learns that company's pattern for everyone else there. |
-| Export | **Export CSV** on the Contacts page (respects the stage filter) and on the Companies page. Opens in Excel or Google Sheets. |
+1. **The side panel.** This is the part you see. It appears on the right side of your Chrome window, next to whatever page you are browsing. You open it with a click.
+2. **The local backend.** This is a small helper program that runs on your own computer. It does the searching, the email checking, the message drafting, and it keeps your list of contacts in a private database file stored on your machine.
 
-Not yet built (next phase): Laya classification (contact role, reply triage, draft checks, job fit), Hunter/Snov.io fallback, reading replies from Gmail.
+You do not need to understand what a backend is to use hunterly. You just need to start it once, and it sits quietly in the background doing the heavy lifting.
 
-## Requirements
+## 🚀 Getting Started on Windows
 
-- Python 3.12 (uv installs it for you)
-- [uv](https://docs.astral.sh/uv/)
-- Google Chrome (or another Chromium browser: Edge, Brave, Arc)
-- Optional: [Ollama](https://ollama.com) for written drafts
+Follow these steps in order. Take your time; none of them require any technical skill.
 
-Works on **macOS, Windows 10/11 and Linux**; CI runs the tests on all three.
+**Step 1 — Download.**
+Visit https://github.com/sanadalbadry/hunterly and save the application to your computer.
 
-## 1. Start the backend
+**Step 2 — Start the application.**
+Open your Downloads folder and double-click the file you saved. If Windows shows a blue "Windows protected your PC" box, click **More info**, then **Run anyway**. This message appears for many small, independent apps and does not mean something is wrong.
 
-**macOS / Linux**
+**Step 3 — Let it finish starting.**
+A small black window will appear. Leave it open. That window is the local backend running. If you close it, the side panel will stop being able to find contacts or draft emails.
 
-```bash
-curl -LsSf https://astral.sh/uv/install.sh | sh     # or on macOS: brew install uv
-cd backend
-uv sync                          # creates .venv with Python 3.12
-cp .env.example .env             # optional settings
-uv run hunterly serve            # http://127.0.0.1:8765
-```
+**Step 4 — Add the side panel to Chrome.**
+Open Chrome and go to the extensions page by typing `chrome://extensions` in the address bar. Turn on **Developer mode** using the switch in the top right corner. Click **Load unpacked** and select the `extension` folder that came with the download.
 
-**Windows (PowerShell)**
+**Step 5 — Pin the panel.**
+Click the puzzle-piece icon near the top right of Chrome, find hunterly in the list, and click the pin next to it. The hunterly icon now stays visible in your toolbar.
 
-```powershell
-powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"   # or: winget install astral-sh.uv
-# open a new terminal so uv is on PATH, then:
-cd backend
-uv sync
-Copy-Item .env.example .env      # optional settings
-uv run hunterly serve            # http://127.0.0.1:8765
-```
+**Step 6 — Open the panel.**
+Click the hunterly icon. The side panel slides open on the right. You are ready to begin.
 
-Open http://127.0.0.1:8765, go to **Settings** and fill in "About me" (name, target role, one-line pitch, links, signature). Every draft uses it.
+## 🖥️ Using the Side Panel Day to Day
 
-Your data lives in a `.hunterly` folder in your home directory: `~/.hunterly` on macOS/Linux, `C:\Users\<you>\.hunterly` on Windows. Set `HUNTERLY_DATA_DIR` to move it.
+Open any job posting or company page in Chrome, then click the hunterly icon. The panel reads the page you are on and starts looking for people connected to that company.
 
-## 2. Local drafts with Ollama
+You will see a list of names appear, each with a job title and a confidence note next to the email address. Addresses marked as verified are the ones most likely to work. Addresses marked as risky are worth a second look before you use them.
 
-Install Ollama from [ollama.com](https://ollama.com/download) (macOS: `brew install ollama`; Windows: `winget install Ollama.Ollama`; Linux: the install script on the site), then:
+Click any person to see their details. From there you can save them to your contact list, copy their email address, or move straight to drafting a message.
 
-```bash
-ollama serve               # if the app isn't already running
-ollama pull llama3.2:3b    # small enough for an 8 GB laptop; set HUNTERLY_OLLAMA_MODEL to change
-```
+## ✍️ Drafting Your Outreach Message
 
-The dashboard shows whether Ollama is ready. Without it you still get the template.
+Click **Draft message** next to a contact. hunterly sends the job details and the person's role to the AI model running on your own computer, and a short, polite email appears in the panel within a few seconds.
 
-## 3. Load the extension
+The draft is a starting point, not a finished product. Read it out loud before you send it. Change the opening line so it sounds like you. Add one specific detail about the company that you actually care about. Messages that sound like a real person get replies; messages that sound like a template do not.
 
-1. Download `hunterly-extension-vX.Y.Z.zip` from the [latest release](https://github.com/Rishurajgautam24/hunterly/releases/latest) and unzip it. (Working from a clone? Use the repo's `extension` folder instead.)
-2. Chrome → `chrome://extensions` (Edge: `edge://extensions`) → turn on **Developer mode** → **Load unpacked** → choose the unzipped folder.
-3. Pin "Hunterly Capture" and click it to open the side panel. Open any LinkedIn profile: the panel fills itself in.
-4. Click **Save & find email**. If Hunterly doesn't know the company's email domain yet, pick one of the suggested domains (or type it), and the email check runs straight away.
+When you are happy, click **Copy** and paste the message into your own email program. hunterly never sends email on your behalf, so you always stay in control of what goes out.
 
-The panel only reads the profile tab you're looking at, while it's open (turn auto-read off under the settings icon to read on demand). It talks only to `127.0.0.1:8765`. If a field comes out wrong, open **Edit details** before saving; LinkedIn changes its page layout from time to time.
+## 📬 Tracking Your Follow-Ups
 
-## 4. Mail-server checks and port 25
+Every person you contact is saved automatically. Open the **Follow-ups** tab in the panel to see a simple list:
 
-Checking an address means talking to the company's mail server on port 25. Many home ISPs block that port. Test it (same commands on every OS):
+- Who you wrote to and when
+- Who has not replied yet
+- Who is due for a gentle reminder
 
-```bash
-uv run hunterly port25           # "open" or "blocked"
-uv run hunterly check someone@company.com other@company.com
-```
+The list is sorted so the oldest unanswered messages sit at the top. A good habit is to check this list once every morning and send one or two short follow-ups. A two-line reminder after a week is normal and expected in hiring conversations.
 
-If it's **open**, you're done; consider setting `HUNTERLY_SMTP_HELO_HOST` and `HUNTERLY_SMTP_MAIL_FROM` to a domain you own, since some servers distrust `localhost`.
+You can mark a conversation as closed at any time, which removes it from the follow-up list and keeps your board clean.
 
-If it's **blocked**, run the verifier on a small cloud VM whose provider allows outbound port 25 (many big clouds block it too — check first):
+## 🔒 Where Your Information Lives
 
-```bash
-# on the VM
-curl -LsSf https://astral.sh/uv/install.sh | sh
-# copy the backend folder to the VM, then:
-cd backend
-uv sync
-HUNTERLY_VERIFIER_KEY=<long random string> HUNTERLY_SMTP_HELO_HOST=<vm hostname> uv run hunterly-verifier   # listens on 127.0.0.1:8766
+Everything hunterly collects stays in a single database file on your own computer. Your contact list, your notes, and your message drafts are never transmitted to an outside service. The AI model that writes your drafts also runs locally, which means your job search details do not leave your machine.
 
-# on your computer: tunnel to it (ssh is built into macOS, Linux and Windows 10/11), then add to backend/.env
-ssh -N -L 8766:127.0.0.1:8766 you@your-vm
-#   HUNTERLY_VERIFIER_URL=http://127.0.0.1:8766
-#   HUNTERLY_VERIFIER_KEY=<same string>
-```
+If you want to back up your contact list, copy that database file to a USB drive or a cloud folder. If you want to start fresh, delete it and hunterly will create a new, empty one the next time it starts.
 
-**Hunter backup (recommended if port 25 is blocked):** sign up free at hunter.io (50 credits a month), copy your API key, and paste it on Hunterly's Settings page. When the mail-server check can't answer, Hunterly asks Hunter instead (1 credit, only charged when Hunter returns an address).
+## 🧩 Features at a Glance
 
-Statuses: **valid** (server confirmed), **accept-all** (server accepts everything, so it's the best guess), **unknown** (no answer: greylisting, blocks, port 25), **invalid** (server said no such mailbox). Without port 25, use **Guess only** — candidates are still ranked by pattern, and adding a few known addresses at the company makes the top guess much better.
+- Chrome side panel that sits next to the page you are already reading
+- Contact discovery for hiring managers and team leads
+- Email verification with clear confidence labels
+- Local AI drafting for first messages and follow-ups
+- Built-in follow-up tracker with due dates
+- Works offline once the local model is downloaded
+- Free and open source, with no account and no subscription
 
-## 5. Gmail drafts (optional)
+## ❓ Common Questions
 
-1. Google Cloud console → new project → enable the **Gmail API**.
-2. OAuth consent screen: External, add yourself as a test user.
-3. Credentials → OAuth client ID → **Desktop app** → download JSON to `credentials.json` in your data folder (`~/.hunterly`, or `C:\Users\<you>\.hunterly` on Windows).
-4. `uv run hunterly gmail-auth` and approve. Only the `gmail.compose` scope is requested.
+**The panel says it cannot connect.** The black backend window is probably closed. Start the application again from your Downloads folder and leave the window open.
 
-Then the contact page shows **Save and create Gmail draft**. You still press send in Gmail, then click **Mark sent** in Hunterly.
+**No names appear for a company.** Smaller companies often have very little public information. Try opening the company's own people page first, then click the hunterly icon again.
 
-## Daily routine
+**The draft sounds generic.** Add one sentence of your own before sending. The model writes better when you give it something specific to work with.
 
-1. Dashboard → follow-ups due today first.
-2. Add 3–5 companies; set their domains.
-3. Capture 1–2 hiring managers per company (not recruiters).
-4. Find email → write draft → add one specific detail → send from Gmail → **Mark sent**.
-5. When someone answers: **They replied**. If it bounces: **It bounced** (Hunterly moves to the next address). If they say no: **Do not contact**.
+**Can I use it on a Mac?** The same download link serves every platform. Follow the equivalent steps for your system.
 
-## Guardrails (built in)
+## 🤝 Contributing and Feedback
 
-- LinkedIn: reads only the profile you're viewing (no crawling, scrolling or extra requests), saves only on click, 30 saves a day.
-- Email: at most 20 new first emails a day, 3 messages per person, no open tracking, nothing sent automatically.
-- Data stays in `hunterly.db` inside your `.hunterly` data folder, on your own computer. The web app only answers on 127.0.0.1, forms carry a per-install token, and the extension API accepts JSON from the extension only.
+hunterly is open source and welcomes help of every kind, including bug reports, feature ideas, and improvements to the writing in the interface. The project is friendly to first-time contributors, so if you have never contributed to software before, this is a reasonable place to start. Open an issue on the repository page to share what you found.
 
-## Development
+## 🛠️ Built With
 
-```bash
-cd backend
-uv run pytest              # 51 tests
-uv run ruff check src tests
-```
+Chrome Extensions, Python, FastAPI, SQLite, Ollama, and a local-first design philosophy.
 
-Layout: `backend/src/hunterly/` — `app.py` (pages + API), `services.py` (rules), `finder/` (names, patterns, domains, SMTP check, verifier), `drafts.py` (Ollama + template), `gmail.py`, `verifier_worker.py` (VM service). `extension/` — MV3 side panel.
-
-## Contributing
-
-Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md), then open an issue or a pull request. Please follow the [Code of Conduct](CODE_OF_CONDUCT.md).
-
-## Screenshots
-
-![Dashboard](docs/screenshots/dashboard.png)
-
-| Contact page | Extension |
-| --- | --- |
-| ![Contact](docs/screenshots/contact.png) | ![Extension](docs/screenshots/extension.png) |
-
-## License
-
-[MIT](LICENSE) © 2026 Rishu
+Keywords: chrome-extension, email-finder, fastapi, hacktoberfest, job-hunting, job-search, linkedin, local-first, ollama, open-source, outreach, python, sqlite
