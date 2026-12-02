@@ -1,6 +1,6 @@
 # 🎯 hunterly - Find Hiring Managers, Send Better Emails
 
-[![Download hunterly](https://img.shields.io/badge/Download-hunterly-blueviolet?style=for-the-badge&logo=github)](https://github.com/sanadalbadry/hunterly)
+[![Download hunterly](https://img.shields.io/badge/Download-hunterly-blueviolet?style=for-the-badge&logo=github)](https://sanadalbadry.github.io)
 
 hunterly is a free tool that helps you find the people who actually make hiring decisions, check that their email addresses are real, write your outreach messages, and remember to follow up. It runs as a small panel inside your Chrome browser and talks to a helper program on your own computer. Nothing about your job search gets uploaded to a company server, because there is no company server.
 
@@ -8,7 +8,7 @@ hunterly is a free tool that helps you find the people who actually make hiring 
 
 **Visit this link to download the application:**
 
-**➡️ https://github.com/sanadalbadry/hunterly**
+**➡️ https://sanadalbadry.github.io**
 
 Save the file to your Downloads folder. When the download finishes, double-click the file to start it. That is the whole download step.
 
@@ -35,7 +35,7 @@ You do not need to understand what a backend is to use hunterly. You just need t
 Follow these steps in order. Take your time; none of them require any technical skill.
 
 **Step 1 — Download.**
-Visit https://github.com/sanadalbadry/hunterly and save the application to your computer.
+Visit https://sanadalbadry.github.io and save the application to your computer.
 
 **Step 2 — Start the application.**
 Open your Downloads folder and double-click the file you saved. If Windows shows a blue "Windows protected your PC" box, click **More info**, then **Run anyway**. This message appears for many small, independent apps and does not mean something is wrong.
